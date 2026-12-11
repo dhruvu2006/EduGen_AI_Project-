@@ -1,111 +1,218 @@
-EduGen -- AI Educational Content Development System
-AI-Powered Educational Content Development
-Technology Domain: Generative Artificial Intelligence | Agentic AI
-Author: DHRUVU SS
-Date: 11/12/2026
-Project Overview
-EduGen is an AI-powered educational content development system that helps prepare structured learning materials for a selected subject, topic, student level, and lesson duration.
-The application coordinates specialized workflow stages using LangGraph and uses the Google Gemini API to generate lesson content, assessment questions, and an AI-based quality review. A Streamlit web interface allows users to configure a lesson, view the generated outputs, inspect agent execution logs, and download the study material.
-EduGen is an educational prototype. Generated content and AI review should be checked by a qualified human before academic or classroom use.
-Objectives
-Create a curriculum plan with learning objectives and a time-allocated lesson structure.
-Generate structured educational content appropriate to the selected student level.
-Include explanations and practical examples in generated lessons.
-Validate the presence of required lesson sections.
-Generate five multiple-choice questions, each with four options, a correct answer, and an explanation.
-Review the lesson and assessment for completeness, clarity, accuracy, suitability, and educational value.
-Coordinate the workflow stages using LangGraph.
-Provide a Streamlit interface to view and download the generated study material.
-Main Features
-1. Curriculum Planning Agent
-Creates five learning objectives and a lesson structure based on the selected subject, topic, student level, and duration.
-2. Content Creation Agent
-Uses Google Gemini to generate a lesson with five sections: - Learning Objectives - Introduction - Main Content - Examples - Summary
-3. Content Validator
-Checks whether all five required lesson sections are present and reports any missing sections. This is a structural check, not an independent fact-check.
-4. Assessment Agent
-Generates exactly five multiple-choice questions. Each question contains four options, one correct answer, and an explanation.
-5. Review Agent
-Produces an AI-generated review containing a status, score from 0 to 100, strengths, issues, suggestions, and an overall message.
-6. Streamlit Web Interface
-Provides five tabs: - Curriculum - Learning Content - Assessment - AI Review - Agent Logs
-Users can also download the generated study material as a text file.
-Workflow
-User enters the subject, topic, student level, and lesson duration.
-The Curriculum Planning Agent creates learning objectives and a lesson structure.
-The Content Creation Agent generates the lesson using Gemini.
-The Content Validator checks the required lesson sections.
-The Assessment Agent generates five MCQs.
-The Review Agent evaluates the lesson and assessment.
-Streamlit displays the results, execution logs, and downloadable study material.
-LangGraph coordinates the stages through a shared workflow state.
-Technology Stack
-Technology                          Purpose
-Python                              Core programming language and application logic
-LangGraph                           State-based workflow orchestration
-Google Gemini API (google-genai)  Lesson, assessment, and review generation
-Streamlit                           Interactive web application
-python-dotenv                       Loads environment variables
-JSON                                Structured agent responses
-Python unittest                   Automated testing
-System Requirements
-Python environment
-Visual Studio Code or another Python-compatible editor
-Terminal (PowerShell, Command Prompt, or similar)
-Internet connection for Gemini API requests
-A valid Google Gemini API key
-Dependencies listed in requirements.txt
-Installation and Setup
-1. Clone the repository
+# Predictive Maintenance Intelligence
+
+**Machine Learning-Based Machine Failure Prediction**\
+**Domain:** Manufacturing\
+**Author:** DHRUVU SS
+
+## Project Overview
+
+Predictive Maintenance Intelligence is an educational machine-learning
+application that estimates machine-failure risk from operating-condition
+and sensor measurements. It uses the **AI4I 2020 Predictive Maintenance
+Dataset** from the UCI Machine Learning Repository and provides an
+interactive web interface built with Streamlit.
+
+The application allows users to explore the dataset, compare
+classification models, and enter machine readings to obtain an estimated
+failure probability.
+
+> **Disclaimer:** This is an educational prototype based on synthetic
+> data. It is not a certified industrial maintenance or safety system,
+> and its predictions should not be used as the sole basis for
+> operational decisions.
+
+## Objectives
+
+-   Explore and prepare the AI4I 2020 dataset.
+-   Predict the overall machine-failure target from selected operating
+    conditions.
+-   Address class imbalance during model training.
+-   Train and compare three machine-learning classifiers.
+-   Evaluate models using multiple classification metrics.
+-   Provide an interactive Streamlit application for exploring data and
+    estimating failure risk.
+
+## Dataset
+
+-   **Name:** AI4I 2020 Predictive Maintenance Dataset
+-   **Source:** UCI Machine Learning Repository
+-   **Records:** 10,000 synthetic observations
+-   **Target:** `Machine failure`
+
+### Input Features
+
+  Feature                     Description
+  --------------------------- --------------------------------------------
+  Type                        Product quality type (L, M, or H)
+  Air temperature \[K\]       Air-temperature measurement in kelvin
+  Process temperature \[K\]   Process-temperature measurement in kelvin
+  Rotational speed \[rpm\]    Rotational speed in revolutions per minute
+  Torque \[Nm\]               Torque in newton-metres
+  Tool wear \[min\]           Accumulated tool wear in minutes
+
+Identifier columns and individual failure-mode columns are not used as
+predictors.
+
+## Machine-Learning Models
+
+The project trains and compares:
+
+1.  Logistic Regression
+2.  Random Forest
+3.  Gradient Boosting
+
+The fitted model pipelines include preprocessing and RandomOverSampler
+for handling class imbalance. Oversampling is applied to training data
+only; the held-out test data retains its original distribution.
+
+The dataset is split using a stratified **80:20 train-test split** with
+`random_state=42`. The model with the highest test-set F1-score is
+selected for the prediction interface.
+
+## Evaluation Metrics
+
+Models are compared using:
+
+-   Accuracy
+-   Precision
+-   Recall
+-   F1-score
+-   ROC-AUC
+
+A confusion matrix is also displayed for the selected model. Actual
+metric values are generated when the application trains the models; no
+performance scores are claimed in this README.
+
+## Application Modules
+
+### 1. Overview
+
+Displays dataset totals, normal records, failure records, failure rate,
+and data visualisations.
+
+### 2. Model Comparison
+
+Compares the three classifiers using evaluation metrics, a selectable
+metric chart, and a confusion matrix.
+
+### 3. Predict Failure
+
+Accepts product type and five sensor measurements, then displays the
+model-estimated failure probability and a lower/higher predicted-risk
+label. The application uses a 0.5 classification threshold.
+
+### 4. About Project
+
+Explains the project, dataset, features, methodology, and limitations.
+
+## Technology Stack
+
+-   Python 3.10 or newer
+-   Pandas
+-   NumPy
+-   Scikit-learn
+-   Imbalanced-learn
+-   Streamlit
+-   Plotly
+-   Requests
+
+## Project Structure
+
+The exact folder names may vary slightly depending on the supplied
+project files. A typical layout is:
+
+``` text
+Predictive-Maintenance-Intelligence/
+├── app.py
+├── train_model.py
+├── requirements.txt
+├── README.md
+├── data/
+└── models/
+```
+
+Include the actual files and folders from your project. Do not upload
+your virtual environment (`venv`) or Python cache folders.
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+``` bash
 git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
 cd YOUR-REPOSITORY
+```
+
 Replace the URL with your own GitHub repository URL.
-2. Create and activate a virtual environment (recommended)
-Windows:
+
+### 2. Create and activate a virtual environment (recommended)
+
+**Windows:**
+
+``` bash
 python -m venv venv
 venv\Scripts\activate
-macOS / Linux:
+```
+
+\*\* macOS / Linux:\*\*
+
+``` bash
 python3 -m venv venv
 source venv/bin/activate
-3. Install dependencies
+```
+
+### 3. Install dependencies
+
+``` bash
 pip install -r requirements.txt
-4. Configure the Gemini API key
-Create a local file named .env in the project root and add:
-GEMINI_API_KEY=your_gemini_api_key_here
-Replace the placeholder with your own API key.
-Security: Never commit .env or publish your API key on GitHub. Add .env to .gitignore. If a key is accidentally exposed, revoke it and create a new one.
-5. Run the application
+```
+
+### 4. Run the application
+
+``` bash
 streamlit run app.py
-Open the local URL displayed in the terminal.
-Run Automated Tests
-From the project root, run:
-python -m unittest discover -s tests -v
-The supplied test execution completed 15 tests successfully (OK). These tests cover key input-validation and content-validation behaviour; they are not a measure of educational quality or live Gemini output accuracy.
-Input Options
-The application accepts: - Subject: the subject to prepare learning material for - Topic: the specific lesson topic - Student Level: Beginner, Intermediate, or Advanced - Lesson Duration: 10 to 180 minutes
-Output
-The generated study material includes: - Curriculum and learning objectives - Structured lesson content - Five MCQs with answers and explanations - AI-generated quality review - Agent execution logs
-The application provides a downloadable text file named EduGen_Study_Material.txt.
-Limitations
-AI-generated information may contain errors, omissions, or unsuitable examples; human review is required.
-The content validator checks section presence, not factual correctness.
-The AI review score is not an independently validated educational measurement.
-The application depends on Gemini API availability, internet access, and a valid API key.
-The current version does not include user accounts, persistent lesson history, collaborative editing, or teacher approval workflows.
-Automated tests do not fully evaluate live API responses or educational outcomes.
-Future Enhancements
-Add teacher editing and approval before generated material is distributed.
-Support PDF and DOCX exports.
-Store generated lessons and previous sessions.
-Add more question formats, such as short-answer and fill-in-the-blank.
-Support additional languages and subject-specific templates.
-Improve schema validation and retry handling.
-Evaluate generated material with educators and students.
-Deploy the application securely with API-key management and usage monitoring.
-References
-LangChain -- LangGraph Documentation
-Google AI for Developers -- Gemini API Documentation
-Streamlit -- Documentation
-Python Software Foundation -- Python Documentation
-Python Software Foundation -- unittest Documentation
-Developed by: DHRUVU SS
+```
+
+Open the local URL shown in the terminal by Streamlit.
+
+The training script can download the dataset archive from the UCI
+repository if the dataset is not already available locally. Internet
+access is required for that initial download.
+
+## Limitations
+
+-   The dataset is synthetic and may not represent every real industrial
+    environment.
+-   The models have not been validated on live factory data.
+-   A predicted probability is an estimate, not a guarantee of failure
+    or normal operation.
+-   The fixed 0.5 threshold may not be appropriate for every maintenance
+    setting.
+-   The prototype does not include live sensor integration or automated
+    maintenance scheduling.
+
+## Future Enhancements
+
+-   Validate and retrain models using representative industrial data.
+-   Apply cross-validation and broader hyperparameter tuning.
+-   Calibrate probabilities and select thresholds with maintenance
+    experts.
+-   Add explainable-AI features to show which measurements influence
+    predictions.
+-   Integrate secure live sensor streams and maintenance history.
+-   Add prediction history and downloadable evaluation reports.
+
+## References
+
+1.  Matzka, S. (2020). *AI4I 2020 Predictive Maintenance Dataset*. UCI
+    Machine Learning Repository. https://doi.org/10.24432/C5HS5C
+2.  Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in
+    Python. *Journal of Machine Learning Research, 12*, 2825--2830.
+3.  Scikit-learn documentation: https://scikit-learn.org/stable/
+4.  Streamlit documentation: https://docs.streamlit.io/
+5.  Imbalanced-learn documentation: https://imbalanced-learn.org/
+6.  Plotly Python documentation: https://plotly.com/python/
+
+------------------------------------------------------------------------
+
+**Author: DHRUVU SS**
